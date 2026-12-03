@@ -44,8 +44,8 @@ jobs:
         run: |
           RAW_VERSION=$(jq -er '.Version | select(type == "string" and length > 0) | select(test("^[v]?[0-9]+[.][0-9]+[.][0-9]+[^\\r\\n]*$"))' Installer/Payload/version.json)
           TIMESTAMP=$(jq -er '.Timestamp | select(type == "string") | select(test("^[0-9]{4}[.][0-9]{2}[.][0-9]{2}[.][0-9]{4}$"))' Installer/Payload/version.json)
-          # Preserve the project's existing three-component display version.
-          CLEAN_VERSION=$(echo "$RAW_VERSION" | sed -E 's/^v?([0-9]+\.[0-9]+\.[0-9]+).*$/\1/')
+          # Keep the optional fourth component for PilotsDock revisions.
+          CLEAN_VERSION=$(echo "$RAW_VERSION" | sed -E 's/^v?([0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?).*$/\1/')
 
           echo "version=$CLEAN_VERSION" >> "$GITHUB_OUTPUT"
           echo "timestamp=$TIMESTAMP" >> "$GITHUB_OUTPUT"
